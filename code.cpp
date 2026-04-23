@@ -64,7 +64,7 @@ namespace LIST
             return;
         }
         
-        NODE* to_delete;
+        NODE* to_delete = nullptr;
         if (len == 1) {
             // Only one node in the list
             to_delete = head;
@@ -88,7 +88,9 @@ namespace LIST
             }
         }
         
-        delete to_delete;
+        if (to_delete != nullptr) {
+            delete to_delete;
+        }
         len--;
     }
     
